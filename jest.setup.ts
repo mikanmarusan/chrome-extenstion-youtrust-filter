@@ -42,4 +42,8 @@ const localStorageMock = {
   removeItem: jest.fn(),
   clear: jest.fn(),
 };
-(globalThis as any).localStorage = localStorageMock;
+// jsdom 27+ exposes window.localStorage as a getter-only property, so plain assignment throws
+Object.defineProperty(window, 'localStorage', {
+  configurable: true,
+  value: localStorageMock,
+});

@@ -49,6 +49,9 @@ YOUTRUSTのHTML構造が変わると動作しなくなる可能性あり。セ�
 - `.npmrc` の `engine-strict=true` により、要件を満たさない環境では `npm install` / `npm ci` が失敗する
 - TypeScript は 6.0.x が上限。typescript@7 は従来のコンパイラAPIを提供せず、ts-jest（`<7`）・ts-loader・typescript-eslint（`<6.1.0`）が動かない
 - `@types/node` は Node のメジャー（24）に合わせる
+- `jest-environment-jsdom@30` が要求する jsdom 26 は脆弱な parse5 7 系に依存するため、`overrides` で `jsdom` を `^29.1.1`、`@types/jsdom` を `^28.0.3` に上げている。
+  jsdom 30 以降は Node `^24.15` を要求し `engines`（`>=24`）と食い違うので 29 系に留める。
+  jsdom 27 以降は `window.localStorage` が getter のみのため、`jest.setup.ts` のモックは `Object.defineProperty` で差し込む
 - ESLint は flat config（`eslint.config.mjs`）
 
 ## Commands
